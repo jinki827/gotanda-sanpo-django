@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html lang="ja">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>{{ spot.name }} - 五反田さんぽ V2</title>
+</head>
+
+<body>
+  <h1>
+    {{ spot.name }}
+    {% if spot.is_user %}<span>[マイスポット]</span>{% endif %}
+  </h1>
+
+  <p>カテゴリ：{{ spot.get_category_display }}</p>
+  <p> 五反田駅からの徒歩目安：{{ spot.walk_minutes }}分 / 滞在目安：{{spot.stay_minutes}} </p>
+
+  {% if spot.spot_image %}
+    <img src="{{ spot.spot_image.url }}" alt="{{ spot.name }}">
+  {% endif %}
+
+  <h2>解説・豆知識</h2>
+  {% if spot.summary %}
+    <p>{{ spot.summary }}</p>
+  {% else %}
+    <p>まだ登録されてません。</p>
+  {% endif %}
+
+  <p>
+    <a href="{{ spot.google_maps_url }}" target="_blank" rel="noopener">📍 Googleマップで場所を見る</a>
+  </p>
+
+  <p><a href="{% url 'walks:spot_list' %}">← スポット一覧に戻る</a></p>
+</body>
+
+</html>

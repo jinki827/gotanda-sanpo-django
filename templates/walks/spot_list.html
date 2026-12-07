@@ -24,7 +24,10 @@
         {% endif %}
 
         <p>{{ spot.summary }}</p>
-        <p><a href="{{ spot.google_maps_url }}" target="_blank">Googleマップで見る</a></p>
+        <p>
+          <a href="{% url 'walks:spot_detail' spot.pk %}">詳細へ</a>
+          <a href="{{ spot.google_maps_url }}" target="_blank">Googleマップで見る</a>
+        </p>
       </li>
     {% empty %}
       <p>まだスポットが登録されていません。</p>

@@ -1,6 +1,6 @@
 from django.shortcuts import render
 from django.urls import reverse_lazy
-from django.views.generic import ListView, CreateView
+from django.views.generic import ListView, DetailView, CreateView
 from .models import Spot
 
 class SpotListView(ListView):
@@ -8,6 +8,10 @@ class SpotListView(ListView):
     template_name = 'walks/spot_list.html'
     context_object_name = 'spots'
 
+class SpotDetailView(DetailView):
+    model = Spot
+    template_name = 'walks/spot_detail.html'
+    context_object_name = 'spot'
 class SpotCreateView(CreateView):
     model = Spot
     template_name = 'walks/spot_form.html'
