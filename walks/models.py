@@ -38,7 +38,7 @@ class Spot(models.Model):
     class Meta:
         verbose_name = 'スポット'
         verbose_name_plural = 'スポット一覧'
-        ordering = ['walk_minutse', '-created_at']
+        ordering = ['walk_minutes', '-created_at']
 
     def __str__(self):
         return self.name
