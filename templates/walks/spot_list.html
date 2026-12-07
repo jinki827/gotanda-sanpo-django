@@ -25,8 +25,9 @@
 
         <p>{{ spot.summary }}</p>
         <p>
-          <a href="{% url 'walks:spot_detail' spot.pk %}">詳細へ</a>
-          <a href="{{ spot.google_maps_url }}" target="_blank">Googleマップで見る</a>
+          <a href="{% url 'walks:spot_detail' spot.pk %}">詳細を見る</a>
+          <a href="{% url 'walks:spot_update' spot.pk %}">編集</a>
+          <a href="{{ spot.google_maps_url }}" target="_blank" rel="noopener">Googleマップで見る</a>
         </p>
       </li>
     {% empty %}

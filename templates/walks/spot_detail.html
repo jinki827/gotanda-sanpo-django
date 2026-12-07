@@ -28,6 +28,7 @@
   {% endif %}
 
   <p>
+    <a href="{% url 'walks:spot_update' spot.pk %}">✏️ 編集</a>
     <a href="{{ spot.google_maps_url }}" target="_blank" rel="noopener">📍 Googleマップで場所を見る</a>
   </p>
 

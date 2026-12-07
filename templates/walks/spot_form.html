@@ -10,7 +10,7 @@
 <body>
   <h1>マイスポット</h1>
   <hr>
-  <h2>マイスポットを投稿する</h2>
+  <h2>{% if object %}スポットを編集する{% else %}マイスポットを投稿する{% endif %}</h2>
 
   <form method="post" enctype="multipart/form-data">
     {% csrf_token %}
