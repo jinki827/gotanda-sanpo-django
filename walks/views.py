@@ -1,3 +1,23 @@
 from django.shortcuts import render
+from django.urls import reverse_lazy
+from django.views.generic import ListView, CreateView
+from .models import Spot
 
-# Create your views here.
+class SpotListView(ListView):
+    model = Spot
+    template_name = 'walks/spot_list.html'
+    context_object_name = 'spots'
+
+class SpotCreateView(CreateView):
+    model = Spot
+    template_name = 'walks/spot_form.html'
+    fields = [
+        'name',
+        'category',
+        'walk_minutes',
+        'stay_minutes',
+        'summary',
+        'spot_image',
+        'map_query',
+    ]
+    success_url = reverse_lazy('walks:spot_list')
