@@ -12,7 +12,7 @@
   <h1>五反田さんぽ スポット一覧</h1>
   <hr>
 
-  <p><a href="{% url 'walks:spot_create' %}">マイススポッを登録する</a></p>
+  <p><a href="{% url 'walks:spot_create' %}">マイススポットを登録する</a></p>
   <ul class="spotList">
     {% for spot in spots %}
       <li class="spotItem">
@@ -28,6 +28,7 @@
           <a href="{% url 'walks:spot_detail' spot.pk %}">詳細を見る</a>
           <a href="{% url 'walks:spot_update' spot.pk %}">編集</a>
           <a href="{{ spot.google_maps_url }}" target="_blank" rel="noopener">Googleマップで見る</a>
+          <a href="{% url 'walks:spot_delete' spot.pk %}?next=list">削除する</a>
         </p>
       </li>
     {% empty %}

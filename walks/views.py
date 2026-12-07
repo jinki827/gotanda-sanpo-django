@@ -1,6 +1,12 @@
 from django.shortcuts import render
 from django.urls import reverse_lazy
-from django.views.generic import ListView, DetailView, CreateView, UpdateView
+from django.views.generic import (
+    ListView,
+    DetailView,
+    CreateView,
+    UpdateView,
+    DeleteView,
+)
 from .models import Spot
 
 class SpotListView(ListView):
@@ -38,4 +44,10 @@ class SpotUpdateView(UpdateView):
         'spot_image',
         'map_query',
     ]
+    success_url = reverse_lazy('walks:spot_list')
+
+class SpotDeleteView(DeleteView):
+    model = Spot
+    template_name = 'walks/spot_confirm_delete.html'
+    context_object_name = 'spot'
     success_url = reverse_lazy('walks:spot_list')
