@@ -12,6 +12,17 @@
   <h1>五反田さんぽ スポット一覧</h1>
   <hr>
 
+  <div class="login">
+    {% if user.is_authenticated %}
+      <span>ログイン中：<ログインstrong>{{ user.username }}</ログインstrong>さん</span>
+      <form action="{% url 'accounts:logout' %}" method="post">
+        {% csrf_token %}
+        <button type="submit">ログアウト</button>
+      </form>
+    {% else %}
+      <a href="{% url 'accounts:login' %}">ログイン</a>
+    {% endif %}
+  </div>
   <p><a href="{% url 'walks:spot_create' %}">マイススポットを登録する</a></p>
   <ul class="spotList">
     {% for spot in spots %}
