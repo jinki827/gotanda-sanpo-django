@@ -1,0 +1,25 @@
+<!DOCTYPE html>
+<html lang="ja">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>{{ spot.name }} の削除確認 - 五反田さんぽ V2</title>
+</head>
+
+<body>
+  <h1>スポットの削除確認</h1>
+  <hr>
+  <p>「<strong>{{ spot.name }}</strong>」を本当に削除しますか？この操作は取り消せません。</p>
+
+  <form method="post">
+    {% csrf_token %}
+    <button type="submit">削除する</button>
+    {% if request.GET.next == 'list' %}
+      <a href="{% url 'walks:spot_list' %}">キャンセル</a>
+    {% else %}
+      <a href="{% url 'walks:spot_detail' spot.pk %}">キャンセル</a>
+    {% endif %}
+</body>
+
+</html>

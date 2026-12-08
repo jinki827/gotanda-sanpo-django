@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="ja">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>五反田さんぽ V2</title>
+</head>
+
+<body>
+
+  <h1>五反田さんぽ スポット一覧</h1>
+  <hr>
+
+  <p><a href="{% url 'walks:spot_create' %}">マイススポットを登録する</a></p>
+  <ul class="spotList">
+    {% for spot in spots %}
+      <li class="spotItem">
+        <h2>{{ spot.name }} ({{ spot.get_category_display }})</h2>
+        <p>駅徒歩 {{ spot.walk_minutes }}分 ／ 滞在目安 {{ spot.stay_minutes }}分</p>
+
+        {% if spot.spot_image %}
+          <img src="{{ spot.spot_image.url }}" alt="{{ spot.name }}">
+        {% endif %}
+
+        <p>{{ spot.summary }}</p>
+        <p>
+          <a href="{% url 'walks:spot_detail' spot.pk %}">詳細を見る</a>
+          <a href="{% url 'walks:spot_update' spot.pk %}">編集</a>
+          <a href="{{ spot.google_maps_url }}" target="_blank" rel="noopener">Googleマップで見る</a>
+          <a href="{% url 'walks:spot_delete' spot.pk %}?next=list">削除する</a>
+        </p>
+      </li>
+    {% empty %}
+      <p>まだスポットが登録されていません。</p>
+    {% endfor %}
+
+  </ul>
+</body>
+
+</html>
