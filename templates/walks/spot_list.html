@@ -14,13 +14,14 @@
 
   <div class="login">
     {% if user.is_authenticated %}
-      <span>ログイン中：<ログインstrong>{{ user.username }}</ログインstrong>さん</span>
+      <span>ログイン中：<strong>{{ user.username }}</strong>さん</span>
       <form action="{% url 'accounts:logout' %}" method="post">
         {% csrf_token %}
         <button type="submit">ログアウト</button>
       </form>
     {% else %}
-      <a href="{% url 'accounts:login' %}">ログイン</a>
+      <a href="{% url 'accounts:login' %}">ログイン</a>／
+      <a href="{% url 'accounts:signup' %}">新規ユーザー登録</a>
     {% endif %}
   </div>
   <p><a href="{% url 'walks:spot_create' %}">マイススポットを登録する</a></p>
