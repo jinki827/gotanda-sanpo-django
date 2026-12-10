@@ -1,13 +1,7 @@
-<!DOCTYPE html>
-<html lang="ja">
+{% extends 'base.html' %}
+{% block title %}{{ spot.name }} - 五反田さんぽ V2{% endblock %}
 
-<head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>{{ spot.name }} - 五反田さんぽ V2</title>
-</head>
-
-<body>
+{% block content %}
   <h1>
     {{ spot.name }}
     {% if spot.is_user %}<span>[マイスポット]</span>{% endif %}
@@ -37,6 +31,5 @@
   </p>
 
   <p><a href="{% url 'walks:spot_list' %}">← スポット一覧に戻る</a></p>
-</body>
 
-</html>
+{% endblock %}
