@@ -1,0 +1,470 @@
+/* =========================================
+   五反田さんぽ V2 - 共通スタイルシート
+   ========================================= */
+
+:root {
+  --color-primary: #2A5235;
+  --color-primary-dark: #1E3D27;
+  --color-text: #1B2820;
+  --color-text-muted: #526358;
+  --color-bg: #E8ECEA;
+  --color-surface: #F5F5F5;
+  --color-white: #FFFFFF;
+  --color-border: #C6DAC6;
+  --color-accent: #8F5687;
+  --color-accent-dark: #74426D;
+  --color-danger: #B44545;
+  --shadow-sm: 0 2px 8px rgba(27, 40, 32, 0.08);
+  --shadow-md: 0 4px 16px rgba(27, 40, 32, 0.12);
+  --radius-sm: 6px;
+  --radius-md: 12px;
+}
+
+/* ベース設定 */
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  background-color: var(--color-bg);
+  color: var(--color-text);
+  font-family: 'Zen Maru Gothic', sans-serif;
+  line-height: 1.7;
+}
+
+h1,
+h2,
+h3,
+.siteLogo {
+  font-family: 'Zen Kurenaido', sans-serif;
+  color: var(--color-primary);
+  margin-top: 0;
+}
+
+h1 {
+  font-size: 1.9rem;
+  margin-bottom: 0.75rem;
+}
+
+h2 {
+  font-size: 1.35rem;
+  margin-bottom: 0.5rem;
+}
+
+hr {
+  border: none;
+  border-top: 2px solid var(--color-border);
+  margin: 0 0 1.5rem;
+}
+
+a {
+  color: var(--color-primary);
+  text-decoration: none;
+}
+
+a:hover {
+  text-decoration: underline;
+}
+
+img {
+  max-width: 100%;
+  height: auto;
+  display: block;
+}
+
+/* =========================================
+   ヘッダー
+   ========================================= */
+.siteHeader {
+  background-color: var(--color-primary);
+  color: var(--color-white);
+  box-shadow: var(--shadow-sm);
+}
+
+.headerInner {
+  max-width: 1040px;
+  margin: 0 auto;
+  padding: 0.9rem 1.25rem;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem 1.5rem;
+}
+
+.siteLogo {
+  color: var(--color-white);
+  font-size: 1.6rem;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+}
+
+.siteLogo:hover {
+  text-decoration: none;
+  opacity: 0.9;
+}
+
+.login {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.6rem;
+  font-size: 0.92rem;
+}
+
+.login a {
+  color: var(--color-white);
+  padding: 0.35rem 0.8rem;
+  border: 1px solid rgba(255, 255, 255, 0.45);
+  border-radius: var(--radius-sm);
+  transition: background-color 0.2s;
+}
+
+.login a:hover {
+  text-decoration: none;
+  background-color: rgba(255, 255, 255, 0.14);
+}
+
+.login form {
+  margin: 0;
+  display: inline;
+}
+
+.login button[type="submit"] {
+  background-color: rgba(255, 255, 255, 0.15);
+  color: var(--color-white);
+  border: 1px solid rgba(255, 255, 255, 0.45);
+  border-radius: var(--radius-sm);
+  padding: 0.35rem 0.8rem;
+  font-family: inherit;
+  font-size: 0.88rem;
+  cursor: pointer;
+  transition: background-color 0.2s;
+}
+
+.login button[type="submit"]:hover {
+  background-color: rgba(255, 255, 255, 0.25);
+}
+
+/* =========================================
+   メインコンテナ
+   ========================================= */
+.container {
+  max-width: 1040px;
+  margin: 0 auto;
+  padding: 2rem 1.25rem 3.5rem;
+}
+
+/* マイスポット登録リンクボタン */
+.container > p > a[href*="new"] {
+  display: inline-block;
+  background-color: var(--color-accent);
+  color: var(--color-white);
+  padding: 0.55rem 1.2rem;
+  border-radius: var(--radius-sm);
+  font-weight: 700;
+  font-size: 0.95rem;
+  box-shadow: var(--shadow-sm);
+  transition: background-color 0.2s;
+}
+
+.container > p > a[href*="new"]:hover {
+  background-color: var(--color-accent-dark);
+  text-decoration: none;
+}
+
+/* =========================================
+   検索フォーム（スポット一覧）
+   ========================================= */
+.container form[method="get"] {
+  background-color: var(--color-white);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-md);
+  padding: 1rem 1.25rem;
+  margin: 1.25rem 0 2rem;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.75rem;
+  box-shadow: var(--shadow-sm);
+}
+
+.container form[method="get"] input[type="text"],
+.container form[method="get"] select {
+  padding: 0.55rem 0.85rem;
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-sm);
+  background-color: var(--color-surface);
+  color: var(--color-text);
+  font-family: inherit;
+  font-size: 0.95rem;
+}
+
+.container form[method="get"] input[type="text"] {
+  flex: 1 1 220px;
+}
+
+.container form[method="get"] select {
+  flex: 0 1 200px;
+}
+
+.container form[method="get"] button[type="submit"] {
+  background-color: var(--color-primary);
+  color: var(--color-white);
+  border: none;
+  border-radius: var(--radius-sm);
+  padding: 0.55rem 1.25rem;
+  font-family: inherit;
+  font-size: 0.95rem;
+  font-weight: 700;
+  cursor: pointer;
+  transition: background-color 0.2s;
+}
+
+.container form[method="get"] button[type="submit"]:hover {
+  background-color: var(--color-primary-dark);
+}
+
+.container form[method="get"] a {
+  padding: 0.5rem 0.9rem;
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-sm);
+  background-color: var(--color-surface);
+  color: var(--color-text-muted);
+  font-size: 0.9rem;
+}
+
+.container form[method="get"] a:hover {
+  background-color: var(--color-border);
+  color: var(--color-text);
+  text-decoration: none;
+}
+
+/* =========================================
+   スポット一覧カード
+   ========================================= */
+.spotList {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+  gap: 1.5rem;
+}
+
+.spotItem {
+  background-color: var(--color-white);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-md);
+  padding: 1.25rem;
+  box-shadow: var(--shadow-sm);
+  display: flex;
+  flex-direction: column;
+  gap: 0.6rem;
+  transition: transform 0.2s, box-shadow 0.2s;
+}
+
+.spotItem:hover {
+  transform: translateY(-2px);
+  box-shadow: var(--shadow-md);
+}
+
+.spotItem h2 {
+  margin-bottom: 0;
+  font-size: 1.3rem;
+  line-height: 1.4;
+}
+
+.spotItem p {
+  margin: 0;
+  font-size: 0.93rem;
+}
+
+.spotItem p:first-of-type {
+  color: var(--color-text-muted);
+  font-size: 0.86rem;
+}
+
+.spotItem img {
+  width: 100%;
+  height: 190px;
+  object-fit: cover;
+  border-radius: var(--radius-sm);
+  margin: 0.25rem 0;
+}
+
+/* カード下部のアクションリンク群 */
+.spotItem p:last-child {
+  margin-top: auto;
+  padding-top: 0.75rem;
+  border-top: 1px solid var(--color-bg);
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+}
+
+.spotItem p:last-child a {
+  display: inline-block;
+  padding: 0.3rem 0.7rem;
+  border-radius: var(--radius-sm);
+  font-size: 0.85rem;
+  background-color: var(--color-surface);
+  border: 1px solid var(--color-border);
+  color: var(--color-primary);
+  transition: background-color 0.2s;
+}
+
+.spotItem p:last-child a:hover {
+  background-color: var(--color-border);
+  text-decoration: none;
+}
+
+.spotItem p:last-child a[href*="delete"] {
+  color: var(--color-danger);
+  border-color: #E5BDBD;
+  background-color: #FDF5F5;
+}
+
+.spotItem p:last-child a[href*="delete"]:hover {
+  background-color: #F8E2E2;
+}
+
+/* =========================================
+   スポット詳細ページ
+   ========================================= */
+.container > h1 span {
+  display: inline-block;
+  font-family: 'Zen Maru Gothic', sans-serif;
+  font-size: 0.8rem;
+  font-weight: 700;
+  vertical-align: middle;
+  background-color: var(--color-accent);
+  color: var(--color-white);
+  padding: 0.2rem 0.65rem;
+  border-radius: 999px;
+  margin-left: 0.4rem;
+}
+
+.container > img {
+  max-width: 720px;
+  width: 100%;
+  max-height: 440px;
+  object-fit: cover;
+  border-radius: var(--radius-md);
+  box-shadow: var(--shadow-sm);
+  margin: 1rem 0 1.5rem;
+}
+
+.container > h2 {
+  margin-top: 1.5rem;
+  padding-bottom: 0.3rem;
+  border-bottom: 2px solid var(--color-border);
+}
+
+/* =========================================
+   投稿・編集・削除・認証フォーム
+   ========================================= */
+.container form[method="post"] {
+  background-color: var(--color-white);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-md);
+  padding: 1.5rem;
+  max-width: 600px;
+  box-shadow: var(--shadow-sm);
+  margin-bottom: 1.25rem;
+}
+
+.container form[method="post"] p {
+  margin: 0 0 1.1rem;
+}
+
+.container form[method="post"] label {
+  display: block;
+  font-weight: 700;
+  margin-bottom: 0.35rem;
+  color: var(--color-primary);
+  font-size: 0.94rem;
+}
+
+.container form[method="post"] input[type="text"],
+.container form[method="post"] input[type="password"],
+.container form[method="post"] input[type="number"],
+.container form[method="post"] input[type="email"],
+.container form[method="post"] select,
+.container form[method="post"] textarea {
+  width: 100%;
+  padding: 0.6rem 0.8rem;
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-sm);
+  background-color: var(--color-surface);
+  color: var(--color-text);
+  font-family: inherit;
+  font-size: 0.95rem;
+}
+
+.container form[method="post"] textarea {
+  min-height: 120px;
+  resize: vertical;
+}
+
+.container form[method="post"] input:focus,
+.container form[method="post"] select:focus,
+.container form[method="post"] textarea:focus {
+  outline: 2px solid var(--color-primary);
+  background-color: var(--color-white);
+}
+
+.helptext {
+  display: block;
+  margin-top: 0.3rem;
+  font-size: 0.82rem;
+  color: var(--color-text-muted);
+}
+
+.errorlist {
+  list-style: none;
+  margin: 0 0 0.75rem;
+  padding: 0.5rem 0.75rem;
+  background-color: #FDF2F2;
+  border: 1px solid #E5BDBD;
+  border-radius: var(--radius-sm);
+  color: var(--color-danger);
+  font-size: 0.88rem;
+}
+
+.container form[method="post"] button[type="submit"] {
+  background-color: var(--color-primary);
+  color: var(--color-white);
+  border: none;
+  border-radius: var(--radius-sm);
+  padding: 0.65rem 1.5rem;
+  font-family: inherit;
+  font-size: 0.98rem;
+  font-weight: 700;
+  cursor: pointer;
+  transition: background-color 0.2s;
+}
+
+.container form[method="post"] button[type="submit"]:hover {
+  background-color: var(--color-primary-dark);
+}
+
+/* =========================================
+   レスポンシブ調整
+   ========================================= */
+@media (max-width: 600px) {
+  .container {
+    padding: 1.25rem 1rem 2.5rem;
+  }
+
+  h1 {
+    font-size: 1.55rem;
+  }
+
+  .spotList {
+    grid-template-columns: 1fr;
+  }
+}
