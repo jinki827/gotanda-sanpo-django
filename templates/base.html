@@ -1,0 +1,44 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="ja">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>{% block title %}五反田さんぽ V2{% endblock %}</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link
+    href="https://fonts.googleapis.com/css2?family=Zen+Kurenaido&family=Zen+Maru+Gothic:wght@400;500;700&display=swap"
+    rel="stylesheet">
+
+  <link rel="stylesheet" href="{% static 'css/style.css' %}">
+</head>
+
+<body>
+  <header class="siteHeader">
+    <div class="headerInner">
+      <a class="siteLogo" href="{% url 'walks:spot_list' %}">五反田さんぽ V2</a>
+
+      <div class="login">
+        {% if user.is_authenticated %}
+        <span>ログイン中：<strong>{{ user.username }}</strong>さん</span>
+        <form action="{% url 'accounts:logout' %}" method="post">
+          {% csrf_token %}
+          <button type="submit">ログアウト</button>
+        </form>
+        {% else %}
+        <a href="{% url 'accounts:login' %}">ログイン</a>／
+        <a href="{% url 'accounts:signup' %}">新規ユーザー登録</a>
+        {% endif %}
+      </div>
+    </div>
+  </header>
+
+  <main class="container">
+    {% block content %}{% endblock %}
+  </main>
+</body>
+
+</html>
