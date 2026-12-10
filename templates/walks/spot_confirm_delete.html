@@ -15,11 +15,12 @@
   <form method="post">
     {% csrf_token %}
     <button type="submit">削除する</button>
-    {% if request.GET.next == 'list' %}
-      <a href="{% url 'walks:spot_list' %}">キャンセル</a>
-    {% else %}
-      <a href="{% url 'walks:spot_detail' spot.pk %}">キャンセル</a>
-    {% endif %}
+  </form>
+  {% if request.GET.next == 'list' %}
+    <a href="{% url 'walks:spot_list' %}">キャンセル</a>
+  {% else %}
+    <a href="{% url 'walks:spot_detail' spot.pk %}">キャンセル</a>
+  {% endif %}
 </body>
 
 </html>
