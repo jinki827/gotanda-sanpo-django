@@ -41,6 +41,7 @@ class SpotListView(ListView):
         return queryset
 
 
+    # 検索フォームのプルダウン用「カテゴリ一覧」をテンプレートに渡すための関数
     def get_context_data(self, **kwargs):
         context = super().get_context_data(**kwargs)
         context['categories'] = Spot._meta.get_field('category').choices

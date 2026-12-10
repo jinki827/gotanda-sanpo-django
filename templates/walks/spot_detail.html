@@ -28,9 +28,12 @@
   {% endif %}
 
   <p>
-    <a href="{% url 'walks:spot_update' spot.pk %}">✏️ 編集</a>
     <a href="{{ spot.google_maps_url }}" target="_blank" rel="noopener">📍 Googleマップで場所を見る</a>
-    <a href="{% url 'walks:spot_delete' spot.pk %}">🗑️ 削除する</a>
+
+    {% if user.is_authenticated and spot.user == user %}
+      <a href="{% url 'walks:spot_update' spot.pk %}">✏️ 編集</a>
+      <a href="{% url 'walks:spot_delete' spot.pk %}">🗑️ 削除する</a>
+    {% endif %}
   </p>
 
   <p><a href="{% url 'walks:spot_list' %}">← スポット一覧に戻る</a></p>
