@@ -1,13 +1,7 @@
-<!DOCTYPE html>
-<html lang="ja">
+{% extends 'base.html' %}
+{% block title %}ログイン - 五反田さんぽ V2{% endblock %}
 
-<head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>ログイン - 五反田さんぽ V2</title>
-</head>
-
-<body>
+{% block content %}
   <h1>ログイン</h1>
   <hr>
 
@@ -20,6 +14,5 @@
   <p>アカウントをお持ちでない方は <a href="{% url 'accounts:signup' %}">新規ユーザー登録</a></p>
 
   <p><a href="{% url 'walks:spot_list' %}">スポット一覧に戻る</a></p>
-</body>
 
-</html>
+{% endblock %}

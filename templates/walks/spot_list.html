@@ -1,29 +1,9 @@
-<!DOCTYPE html>
-<html lang="ja">
+{% extends 'base.html' %}
+{% block title %}スポット一覧 - 五反田さんぽ V2{% endblock %}
 
-<head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>五反田さんぽ V2</title>
-</head>
-
-<body>
-
+{% block content %}
   <h1>五反田さんぽ スポット一覧</h1>
   <hr>
-
-  <div class="login">
-    {% if user.is_authenticated %}
-      <span>ログイン中：<strong>{{ user.username }}</strong>さん</span>
-      <form action="{% url 'accounts:logout' %}" method="post">
-        {% csrf_token %}
-        <button type="submit">ログアウト</button>
-      </form>
-    {% else %}
-      <a href="{% url 'accounts:login' %}">ログイン</a>／
-      <a href="{% url 'accounts:signup' %}">新規ユーザー登録</a>
-    {% endif %}
-  </div>
 
   {% if user.is_authenticated %}
     <p><a href="{% url 'walks:spot_create' %}">マイスポットを登録する</a></p>
@@ -76,6 +56,4 @@
     {% endif %}
   {% endif %}
 
-</body>
-
-</html>
+{% endblock %}
