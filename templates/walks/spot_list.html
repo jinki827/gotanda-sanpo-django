@@ -24,7 +24,10 @@
       <a href="{% url 'accounts:signup' %}">新規ユーザー登録</a>
     {% endif %}
   </div>
-  <p><a href="{% url 'walks:spot_create' %}">マイスポットを登録する</a></p>
+
+  {% if user.is_authenticated %}
+    <p><a href="{% url 'walks:spot_create' %}">マイスポットを登録する</a></p>
+  {% endif %}
 
   <form method="get">
     <input type="text" name="q" value="{{ request.GET.q }}" placeholder="スポット名で検索">
@@ -54,15 +57,18 @@
         <p>{{ spot.summary }}</p>
         <p>
           <a href="{% url 'walks:spot_detail' spot.pk %}">詳細を見る</a>
-          <a href="{% url 'walks:spot_update' spot.pk %}">編集</a>
           <a href="{{ spot.google_maps_url }}" target="_blank" rel="noopener">Googleマップで見る</a>
-          <a href="{% url 'walks:spot_delete' spot.pk %}?next=list">削除する</a>
+
+          {% if user.is_authenticated and spot.user == user %}
+            <a href="{% url 'walks:spot_update' spot.pk %}">編集</a>
+            <a href="{% url 'walks:spot_delete' spot.pk %}?next=list">削除する</a>
+          {% endif %}
+          
         </p>
       </li>
     {% empty %}
       <p>まだスポットが登録されていません。</p>
     {% endfor %}
-
   </ul>
 </body>
 
