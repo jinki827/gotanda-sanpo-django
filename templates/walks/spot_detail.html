@@ -14,7 +14,7 @@
   </h1>
 
   <p>カテゴリ：{{ spot.get_category_display }}</p>
-  <p> 五反田駅からの徒歩目安：{{ spot.walk_minutes }}分 / 滞在目安：{{spot.stay_minutes}} </p>
+  <p> 五反田駅からの徒歩目安：{{ spot.walk_minutes }}分 / 滞在目安：{{ spot.stay_minutes }} </p>
 
   {% if spot.spot_image %}
     <img src="{{ spot.spot_image.url }}" alt="{{ spot.name }}">
