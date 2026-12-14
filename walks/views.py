@@ -2,11 +2,11 @@ from django.urls import reverse_lazy
 from django.db.models import Q
 from django.contrib.auth.mixins import LoginRequiredMixin
 from django.views.generic import (
-    ListView,
-    DetailView,
-    CreateView,
-    UpdateView,
-    DeleteView,
+    ListView,       # 一覧画面
+    DetailView,     # 詳細画面
+    CreateView,     # 新規作成画面
+    UpdateView,     # 更新画面
+    DeleteView,     # 削除画面
 )
 from .models import Spot
 
@@ -72,9 +72,10 @@ class SpotCreateView(LoginRequiredMixin, CreateView):
         'spot_image',
         'map_query',
     ]
+    # 登録すると -> 一覧画面へ
     success_url = reverse_lazy('walks:spot_list')
 
-    # BDに追加するときに、userを登録する。
+    # 入力内容が成功したときに、userを追加でBDに登録する。
     def form_valid(self, form):
         form.instance.user = self.request.user
         form.instance.is_user = True
@@ -92,6 +93,7 @@ class SpotUpdateView(LoginRequiredMixin, UpdateView):
         'spot_image',
         'map_query',
     ]
+    # リプレイス -> 一覧画面へ
     success_url = reverse_lazy('walks:spot_list')
 
 
